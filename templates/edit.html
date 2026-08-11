@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Task - StudyFlix</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        .edit-page {
+            width: 90%;
+            max-width: 750px;
+            margin: 70px auto;
+        }
+
+        .edit-card {
+            background: #111;
+            border: 1px solid #242424;
+            border-radius: 10px;
+            padding: 35px;
+        }
+
+        .edit-label {
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .edit-card h1 {
+            font-family: Arial, sans-serif;
+            font-size: 42px;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .edit-description {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .edit-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .edit-input-group label {
+            color: #888;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .edit-input-group input,
+        .edit-input-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            font-size: 14px;
+            background: #181818;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 6px;
+        }
+
+        .edit-input-group input:focus,
+        .edit-input-group select:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .save-button {
+            border: none;
+            background: #e50914;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .save-button:hover {
+            background: #f6121d;
+        }
+
+        .cancel-button {
+            text-decoration: none;
+            background: #242424;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .cancel-button:hover {
+            background: #333;
+        }
+
+        @media (max-width: 600px) {
+
+            .edit-page {
+                width: 92%;
+                margin: 40px auto;
+            }
+
+            .edit-card {
+                padding: 25px;
+            }
+
+            .edit-card h1 {
+                font-size: 34px;
+            }
+
+            .edit-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a
+            href="/"
+            class="nav-link"
+        >
+            Home
+        </a>
+
+
+        <a
+            href="/#tasks"
+            class="nav-link"
+        >
+            My Tasks
+        </a>
+
+
+        <a
+            href="/#subjects"
+            class="nav-link"
+        >
+            Subjects
+        </a>
+
+
+        <a
+            href="/#progress"
+            class="nav-link"
+        >
+            Progress
+        </a>
+
+
+        <a
+            href="/resources"
+            class="nav-link"
+        >
+            Resources
+        </a>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <a
+            href="/"
+            class="nav-icon"
+            title="Back"
+        >
+            ←
+        </a>
+
+
+        <div class="profile">
+            S
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     EDIT PAGE
+========================= -->
+
+<main class="edit-page">
+
+    <section class="edit-card">
+
+
+        <div class="edit-label">
+            TASK MANAGEMENT
+        </div>
+
+
+        <h1>
+            Edit Task
+        </h1>
+
+
+        <p class="edit-description">
+            Update the task details below.
+        </p>
+
+
+
+        <form
+            action="/update/{{ task['id'] }}"
+            method="POST"
+            class="edit-form"
+        >
+
+
+            <!-- TASK -->
+
+            <div class="edit-input-group">
+
+                <label>
+                    Task
+                </label>
+
+
+                <input
+                    type="text"
+                    name="task"
+                    value="{{ task['task'] }}"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- SUBJECT -->
+
+            <div class="edit-input-group">
+
+                <label>
+                    Subject
+                </label>
+
+
+                <select
+                    name="subject"
+                    required
+                >
+
+                    {% for subject in subjects %}
+
+                    <option
+                        value="{{ subject['name'] }}"
+                        {% if subject['name'] == task['subject'] %}
+                        selected
+                        {% endif %}
+                    >
+                        {{ subject['name'] }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+
+            <!-- PRIORITY -->
+
+            <div class="edit-input-group">
+
+                <label>
+                    Priority
+                </label>
+
+
+                <select
+                    name="priority"
+                    required
+                >
+
+                    <option
+                        value="Low"
+                        {% if task['priority'] == 'Low' %}
+                        selected
+                        {% endif %}
+                    >
+                        Low
+                    </option>
+
+
+                    <option
+                        value="Medium"
+                        {% if task['priority'] == 'Medium' %}
+                        selected
+                        {% endif %}
+                    >
+                        Medium
+                    </option>
+
+
+                    <option
+                        value="High"
+                        {% if task['priority'] == 'High' %}
+                        selected
+                        {% endif %}
+                    >
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DUE DATE -->
+
+            <div class="edit-input-group">
+
+                <label>
+                    Due Date
+                </label>
+
+
+                <input
+                    type="date"
+                    name="due_date"
+                    value="{{ task['due_date'] or '' }}"
+                >
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="edit-buttons">
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    ✓ Save Changes
+                </button>
+
+
+                <a
+                    href="/"
+                    class="cancel-button"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+
+    <p>
+        Study smarter. Build better.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

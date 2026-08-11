@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Study Resources - StudyFlix</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        .resources-page {
+            width: 90%;
+            max-width: 1400px;
+            margin: 60px auto 80px;
+        }
+
+
+        .resources-header {
+            margin-bottom: 35px;
+        }
+
+
+        .resources-label {
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+
+        .resources-header h1 {
+            font-family: 'Space Grotesk', Arial, sans-serif;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 18px;
+        }
+
+
+        .resources-header h1 span {
+            color: #e50914;
+        }
+
+
+        .resources-header p {
+            color: #888;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+
+        .resource-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 45px;
+            max-width: 800px;
+        }
+
+
+        .resource-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 18px;
+            font-size: 15px;
+        }
+
+
+        .resource-search button {
+            border: none;
+            background: #e50914;
+            color: white;
+            padding: 0 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+
+        .resource-search button:hover {
+            background: #f6121d;
+        }
+
+
+        .search-info {
+            margin-bottom: 30px;
+        }
+
+
+        .search-info h2 {
+            font-family: 'Space Grotesk', Arial, sans-serif;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+
+        .search-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        .api-error {
+            background: #211010;
+            border: 1px solid #5a2020;
+            color: #ff7777;
+            padding: 15px 18px;
+            border-radius: 7px;
+            margin-bottom: 30px;
+        }
+
+
+        .resource-section {
+            margin-bottom: 55px;
+        }
+
+
+        .resource-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+
+        .resource-section-header h2 {
+            font-family: 'Space Grotesk', Arial, sans-serif;
+            font-size: 24px;
+        }
+
+
+        .resource-section-header span {
+            color: #666;
+            font-size: 12px;
+        }
+
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+
+        .book-card {
+            background: #151515;
+            border: 1px solid #252525;
+            border-radius: 9px;
+            overflow: hidden;
+            transition: 0.25s ease;
+        }
+
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            border-color: #444;
+        }
+
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background: #202020;
+        }
+
+
+        .book-placeholder {
+            width: 100%;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #181818;
+            font-size: 60px;
+        }
+
+
+        .book-info {
+            padding: 18px;
+        }
+
+
+        .book-info h3 {
+            font-family: 'Space Grotesk', Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+
+        .book-info p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        .resource-link-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+
+        .resource-link-card {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #151515;
+            border: 1px solid #252525;
+            border-radius: 9px;
+            padding: 22px;
+            transition: 0.25s ease;
+        }
+
+
+        .resource-link-card:hover {
+            transform: translateY(-5px);
+            border-color: #e50914;
+            background: #191919;
+        }
+
+
+        .resource-link-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+
+        .resource-link-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+
+        .resource-link-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        .resource-link-open {
+            display: inline-block;
+            margin-top: 15px;
+            color: #e50914;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        .resource-empty {
+            text-align: center;
+            padding: 90px 20px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 10px;
+        }
+
+
+        .resource-empty-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+
+        .resource-empty h2 {
+            font-family: 'Space Grotesk', Arial, sans-serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+
+        .resource-empty p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        @media (max-width: 1100px) {
+
+            .book-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resource-link-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .resources-page {
+                width: 92%;
+                margin-top: 40px;
+            }
+
+
+            .resources-header h1 {
+                font-size: 44px;
+                letter-spacing: -2px;
+            }
+
+
+            .resource-search {
+                flex-direction: column;
+            }
+
+
+            .resource-search button {
+                padding: 13px;
+            }
+
+
+            .book-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+
+            .book-cover,
+            .book-placeholder {
+                height: 220px;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .book-cover,
+            .book-placeholder {
+                height: 280px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a
+            href="/"
+            class="nav-link"
+        >
+            Home
+        </a>
+
+
+        <a
+            href="/#tasks"
+            class="nav-link"
+        >
+            My Tasks
+        </a>
+
+
+        <a
+            href="/#subjects"
+            class="nav-link"
+        >
+            Subjects
+        </a>
+
+
+        <a
+            href="/#progress"
+            class="nav-link"
+        >
+            Progress
+        </a>
+
+
+        <a
+            href="/resources"
+            class="nav-link active"
+        >
+            Resources
+        </a>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <a
+            href="/"
+            class="nav-icon"
+            title="Back"
+        >
+            ←
+        </a>
+
+
+        <div class="profile">
+            S
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="resources-page">
+
+
+    <section class="resources-header">
+
+        <div class="resources-label">
+            STUDY RESOURCES
+        </div>
+
+
+        <h1>
+            Learn.
+            <span>Explore.</span>
+            Grow.
+        </h1>
+
+
+        <p>
+            Find books, documentation and learning
+            resources for whatever you're studying.
+        </p>
+
+    </section>
+
+
+    <form
+        action="/resources"
+        method="GET"
+        class="resource-search"
+    >
+
+        <input
+            type="text"
+            name="q"
+            value="{{ search }}"
+            placeholder="Search Python, DSA, Mathematics..."
+            autocomplete="off"
+            required
+        >
+
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+    </form>
+
+
+    {% if api_error %}
+
+    <div class="api-error">
+
+        ⚠️
+        The book service could not be reached right now.
+        Please try again later.
+
+    </div>
+
+    {% endif %}
+
+
+    {% if search %}
+
+
+        <div class="search-info">
+
+            <h2>
+                Resources for "{{ search }}"
+            </h2>
+
+            <p>
+                Books and recommended learning resources.
+            </p>
+
+        </div>
+
+
+        <!-- BOOKS -->
+
+        {% if books %}
+
+        <section class="resource-section">
+
+            <div class="resource-section-header">
+
+                <h2>
+                    📚 Books
+                </h2>
+
+                <span>
+                    {{ books|length }} results
+                </span>
+
+            </div>
+
+
+            <div class="book-grid">
+
+                {% for book in books %}
+
+                <article class="book-card">
+
+                    {% if book["cover"] %}
+
+                    <img
+                        src="{{ book['cover'] }}"
+                        alt="{{ book['title'] }}"
+                        class="book-cover"
+                        loading="lazy"
+                    >
+
+                    {% else %}
+
+                    <div class="book-placeholder">
+                        📚
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="book-info">
+
+                        <h3>
+                            {{ book["title"] }}
+                        </h3>
+
+
+                        <p>
+
+                            {% for author in book["authors"] %}
+
+                                {{ author }}
+
+                                {% if not loop.last %}
+                                    ,
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="resource-empty">
+
+            <div class="resource-empty-icon">
+                🔎
+            </div>
+
+            <h2>
+                No books found
+            </h2>
+
+            <p>
+                Try a broader search such as Python,
+                DSA, C++, Java or Mathematics.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- DYNAMIC RESOURCES -->
+
+        {% if resource_links %}
+
+        <section class="resource-section">
+
+            <div class="resource-section-header">
+
+                <h2>
+                    🎓 Recommended Resources
+                </h2>
+
+                <span>
+                    Based on your search
+                </span>
+
+            </div>
+
+
+            <div class="resource-link-grid">
+
+                {% for resource in resource_links %}
+
+                <a
+                    href="{{ resource['url'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="resource-link-card"
+                >
+
+                    <div class="resource-link-icon">
+                        {{ resource['icon'] }}
+                    </div>
+
+
+                    <h3>
+                        {{ resource['title'] }}
+                    </h3>
+
+
+                    <p>
+                        {{ resource['description'] }}
+                    </p>
+
+
+                    <span class="resource-link-open">
+                        Open Resource →
+                    </span>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+    {% else %}
+
+
+        <section class="resource-empty">
+
+            <div class="resource-empty-icon">
+                📚
+            </div>
+
+
+            <h2>
+                What do you want to learn?
+            </h2>
+
+
+            <p>
+                Search for a subject, programming language,
+                concept or assignment to discover books
+                and recommended learning resources.
+            </p>
+
+        </section>
+
+    {% endif %}
+
+</main>
+
+
+<footer>
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+    <p>
+        Study smarter. Build better.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

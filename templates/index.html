@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>StudyFlix</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        /* =========================================
+           TASK ACTION FIX
+        ========================================= */
+
+        .task-actions {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            position: relative !important;
+            z-index: 100 !important;
+        }
+
+        .action-button {
+            position: relative !important;
+            z-index: 101 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 38px !important;
+            height: 38px !important;
+            cursor: pointer !important;
+            text-decoration: none !important;
+            pointer-events: auto !important;
+        }
+
+        .task-card {
+            position: relative;
+        }
+
+        .task-card-bottom {
+            position: relative;
+            z-index: 50;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a
+            href="/"
+            class="nav-link active"
+        >
+            Home
+        </a>
+
+
+        <a
+            href="/#tasks"
+            class="nav-link"
+        >
+            My Tasks
+        </a>
+
+
+        <a
+            href="/#subjects"
+            class="nav-link"
+        >
+            Subjects
+        </a>
+
+
+        <a
+            href="/#progress"
+            class="nav-link"
+        >
+            Progress
+        </a>
+
+
+        <a
+            href="/resources"
+            class="nav-link"
+        >
+            Resources
+        </a>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <a
+            href="#search"
+            class="nav-icon"
+            title="Search"
+        >
+            🔍
+        </a>
+
+
+        <div class="profile">
+            S
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            YOUR STUDY UNIVERSE
+        </div>
+
+
+        <h1>
+            Learn.
+            <span>Build.</span>
+            Repeat.
+        </h1>
+
+
+        <p>
+            Your personal study dashboard for tracking
+            assignments, subjects, deadlines and progress.
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="#tasks"
+                class="primary-button"
+            >
+                ▶ Continue Studying
+            </a>
+
+
+            <a
+                href="#add-task"
+                class="secondary-button"
+            >
+                + Add Task
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     PROGRESS
+========================================= -->
+
+<section
+    class="stats-section"
+    id="progress"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Your Progress
+        </h2>
+
+        <span>
+            {{ progress }}% completed
+        </span>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+
+        <a
+            href="/?filter=all&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ total_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    Total Tasks
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="/?filter=completed&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                ✓
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ completed_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    Completed
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="/?filter=pending&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                ⏳
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ pending_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    Pending
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="/?filter=high&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                🔥
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ high_priority_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    High Priority
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="/?filter=overdue&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                ⚠️
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ overdue_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    Overdue
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="/?filter=today&subject={{ subject_filter }}&sort={{ sort_type }}"
+            class="stat-card"
+        >
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div>
+
+                <div class="stat-number">
+                    {{ today_tasks }}
+                </div>
+
+                <div class="stat-label">
+                    Due Today
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <div class="progress-container">
+
+        <div class="progress-top">
+
+            <span>
+                Overall Study Progress
+            </span>
+
+            <strong>
+                {{ progress }}%
+            </strong>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width: {{ progress }}%;"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ADD TASK
+========================================= -->
+
+<section
+    class="add-section"
+    id="add-task"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Add New Task
+        </h2>
+
+    </div>
+
+
+    <form
+        action="/add"
+        method="POST"
+        class="add-form"
+    >
+
+        <div class="input-group">
+
+            <label>
+                Task
+            </label>
+
+            <input
+                type="text"
+                name="task"
+                placeholder="e.g. Complete Python assignment"
+                required
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                Subject
+            </label>
+
+            <select
+                name="subject"
+                required
+            >
+
+                {% for subject in subjects %}
+
+                <option value="{{ subject['name'] }}">
+                    {{ subject['name'] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                Priority
+            </label>
+
+            <select name="priority">
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option
+                    value="Medium"
+                    selected
+                >
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                Due Date
+            </label>
+
+            <input
+                type="date"
+                name="due_date"
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="add-task-button"
+        >
+            + Add Task
+        </button>
+
+    </form>
+
+</section>
+
+
+
+<!-- =========================================
+     SUBJECTS
+========================================= -->
+
+<section
+    class="content-section"
+    id="subjects"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            My Subjects
+        </h2>
+
+    </div>
+
+
+    <div class="subject-row">
+
+
+        <a
+            href="/?filter={{ current_filter }}&subject=all&sort={{ sort_type }}"
+            class="subject-card {% if subject_filter == 'all' %}selected{% endif %}"
+        >
+
+            <div class="subject-icon">
+                ✦
+            </div>
+
+            <span>
+                All Subjects
+            </span>
+
+        </a>
+
+
+        {% for subject in subjects %}
+
+            {% if subject['name'] in subjects_with_tasks %}
+
+            <a
+                href="/?filter={{ current_filter }}&subject={{ subject['name']|urlencode }}&sort={{ sort_type }}"
+                class="subject-card {% if subject_filter == subject['name'] %}selected{% endif %}"
+            >
+
+                <div class="subject-icon">
+                    📘
+                </div>
+
+                <span>
+                    {{ subject['name'] }}
+                </span>
+
+            </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        <form
+            action="/add_subject"
+            method="POST"
+            class="subject-add-form"
+        >
+
+            <input
+                type="text"
+                name="subject_name"
+                placeholder="New subject"
+                required
+            >
+
+            <button type="submit">
+                + Add
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     TASKS
+========================================= -->
+
+<section
+    class="content-section"
+    id="tasks"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Continue Studying
+        </h2>
+
+        <span>
+            {{ pending_tasks }} tasks remaining
+        </span>
+
+    </div>
+
+
+
+    <!-- SEARCH -->
+
+    <form
+        action="/"
+        method="GET"
+        class="search-bar"
+        id="search"
+    >
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="🔍 Search your tasks..."
+        >
+
+
+        <input
+            type="hidden"
+            name="filter"
+            value="{{ current_filter }}"
+        >
+
+
+        <input
+            type="hidden"
+            name="subject"
+            value="{{ subject_filter }}"
+        >
+
+
+        <input
+            type="hidden"
+            name="sort"
+            value="{{ sort_type }}"
+        >
+
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+
+    <!-- FILTERS -->
+
+    <div class="filter-bar">
+
+        <div class="filter-left">
+
+            <a
+                href="/?filter=all&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'all' %}active{% endif %}"
+            >
+                All
+            </a>
+
+
+            <a
+                href="/?filter=pending&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'pending' %}active{% endif %}"
+            >
+                Pending
+            </a>
+
+
+            <a
+                href="/?filter=completed&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'completed' %}active{% endif %}"
+            >
+                Completed
+            </a>
+
+
+            <a
+                href="/?filter=high&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'high' %}active{% endif %}"
+            >
+                High Priority
+            </a>
+
+
+            <a
+                href="/?filter=overdue&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'overdue' %}active{% endif %}"
+            >
+                Overdue
+            </a>
+
+
+            <a
+                href="/?filter=today&subject={{ subject_filter }}&sort={{ sort_type }}"
+                class="{% if current_filter == 'today' %}active{% endif %}"
+            >
+                Today
+            </a>
+
+        </div>
+
+
+
+        <!-- SORT -->
+
+        <form
+            action="/"
+            method="GET"
+            class="sort-control"
+        >
+
+            <input
+                type="hidden"
+                name="filter"
+                value="{{ current_filter }}"
+            >
+
+            <input
+                type="hidden"
+                name="subject"
+                value="{{ subject_filter }}"
+            >
+
+            <input
+                type="hidden"
+                name="search"
+                value="{{ search }}"
+            >
+
+
+            <label>
+                Sort
+            </label>
+
+
+            <select
+                name="sort"
+                onchange="this.form.submit()"
+            >
+
+                <option
+                    value="due"
+                    {% if sort_type == 'due' %}
+                    selected
+                    {% endif %}
+                >
+                    Due Date
+                </option>
+
+
+                <option
+                    value="priority"
+                    {% if sort_type == 'priority' %}
+                    selected
+                    {% endif %}
+                >
+                    Priority
+                </option>
+
+
+                <option
+                    value="newest"
+                    {% if sort_type == 'newest' %}
+                    selected
+                    {% endif %}
+                >
+                    Newest
+                </option>
+
+
+                <option
+                    value="oldest"
+                    {% if sort_type == 'oldest' %}
+                    selected
+                    {% endif %}
+                >
+                    Oldest
+                </option>
+
+            </select>
+
+        </form>
+
+
+        <a
+            href="/clear"
+            class="clear-button"
+        >
+            Clear
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================================
+         TASK CARDS
+    ========================================= -->
+
+    <div class="task-list">
+
+
+        {% for task in tasks %}
+
+
+        <article
+            class="task-card {% if task['completed'] == 1 %}completed-card{% endif %}"
+        >
+
+
+            <div class="task-card-top">
+
+                <div class="task-subject-label">
+                    {{ task['subject'] or 'Other' }}
+                </div>
+
+
+                <div
+                    class="priority-badge {{ task['priority']|lower }}"
+                >
+                    {{ task['priority'] }}
+                </div>
+
+            </div>
+
+
+
+            <h3
+                class="{% if task['completed'] == 1 %}completed-text{% endif %}"
+            >
+                {{ task['task'] }}
+            </h3>
+
+
+
+            {% if task['due_date'] %}
+
+            <div class="task-date">
+
+                📅 {{ task['due_date'] }}
+
+
+                {% if task['due_date'] < today
+                      and task['completed'] == 0 %}
+
+                <span class="overdue-label">
+                    Overdue
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================
+                 TASK ACTION BUTTONS
+            ================================== -->
+
+            <div class="task-card-bottom">
+
+                <div class="task-actions">
+
+
+                    <!-- COMPLETE -->
+
+                    <a
+                        href="/toggle/{{ task['id'] }}"
+                        class="action-button complete"
+                        title="Complete / Undo"
+                    >
+
+                        {% if task['completed'] == 1 %}
+                            ↩
+                        {% else %}
+                            ✓
+                        {% endif %}
+
+                    </a>
+
+
+
+                    <!-- EDIT -->
+
+                    <a
+                        href="/edit/{{ task['id'] }}"
+                        class="action-button edit"
+                        title="Edit Task"
+                    >
+                        ✏️
+                    </a>
+
+
+
+                    <!-- RESOURCES -->
+
+                    <a
+                        href="/resources?q={{ task['task']|urlencode }}"
+                        class="action-button resources"
+                        title="Study Resources"
+                    >
+                        📚
+                    </a>
+
+
+
+                    <!-- DELETE -->
+
+                    <a
+                        href="/delete/{{ task['id'] }}"
+                        class="action-button delete"
+                        title="Delete Task"
+                        onclick="return confirm('Delete this task?');"
+                    >
+                        🗑
+                    </a>
+
+                </div>
+
+
+
+                {% if task['completed'] == 1 %}
+
+                <span class="status-label completed-status">
+                    Completed
+                </span>
+
+                {% else %}
+
+                <span class="status-label">
+                    In Progress
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+
+        {% else %}
+
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📚
+            </div>
+
+
+            <h3>
+                Nothing here yet
+            </h3>
+
+
+            <p>
+                Add a task and start your study journey.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="logo">
+        STUDY<span>FLIX</span>
+    </div>
+
+
+    <p>
+        Built for learning. Powered by Flask.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
